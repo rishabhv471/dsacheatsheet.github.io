@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DSA Pattern Map — Master Index</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0d12;
+    --bg-soft:#0f141b;
+    --card:#131922;
+    --line:#1d2530;
+    --text:#e8edf4;
+    --text-dim:#8b97a8;
+    --text-faint:#5a6576;
+
+    --c-array:#00d9ff;
+    --c-search:#ffb627;
+    --c-stack:#ff3d81;
+    --c-list:#2ecc71;
+    --c-tree:#a66bff;
+    --c-heap:#ff6b4a;
+    --c-back:#f4d35e;
+    --c-dp:#ef3e36;
+    --c-adv:#4a90e2;
+    --c-bit:#6fcf97;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(74,144,226,0.08), transparent),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    padding-bottom:80px;
+  }
+
+  /* ===== HEADER ===== */
+  .hero{
+    padding:64px 24px 40px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  }
+  .hero .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:800;
+    font-size:clamp(28px,5vw,52px);
+    letter-spacing:-1px;
+    background:linear-gradient(90deg,#00d9ff,#a66bff 50%,#ff6b4a);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin-bottom:14px;
+  }
+  .hero p{
+    color:var(--text-dim);
+    font-size:15.5px;
+    max-width:620px;
+    margin:0 auto;
+  }
+  .hero .stamp{
+    display:inline-block;
+    margin-top:22px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--text-faint);
+    border:1px dashed var(--line);
+    padding:6px 14px;
+    border-radius:20px;
+  }
+
+  /* ===== HOW TO READ ===== */
+  .howto{
+    max-width:920px;
+    margin:36px auto 0;
+    padding:0 24px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+  }
+  .howto .step{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 18px;
+  }
+  .howto .step .num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--text-faint);
+    margin-bottom:6px;
+  }
+  .howto .step p{font-size:13.5px; color:var(--text-dim);}
+
+  /* ===== MAP SECTION ===== */
+  .map-wrap{
+    max-width:1180px;
+    margin:64px auto 0;
+    padding:0 24px;
+  }
+  .map-title{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    margin-bottom:28px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .map-title::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  .metro-line{
+    position:relative;
+    display:flex;
+    align-items:center;
+    margin-bottom:6px;
+    padding:22px 0;
+  }
+  .line-label{
+    width:190px;
+    flex-shrink:0;
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:13.5px;
+    padding-right:18px;
+    text-align:right;
+    line-height:1.3;
+  }
+  .line-label .sub{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    font-size:10.5px;
+    color:var(--text-faint);
+    margin-top:3px;
+  }
+  .track{
+    position:relative;
+    flex:1;
+    height:4px;
+    border-radius:4px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .station{
+    position:relative;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:var(--bg);
+    border-width:3px;
+    border-style:solid;
+    cursor:pointer;
+    flex-shrink:0;
+    transition:transform .15s ease;
+    z-index:2;
+  }
+  .station:hover{transform:scale(1.35);}
+  .station.interchange{
+    width:18px;
+    height:18px;
+    background:var(--bg);
+  }
+  .station.interchange::after{
+    content:'';
+    position:absolute;
+    inset:3px;
+    border-radius:50%;
+    background:currentColor;
+    opacity:.25;
+  }
+  .station-tag{
+    position:absolute;
+    top:-30px;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    white-space:nowrap;
+    color:var(--text-dim);
+    pointer-events:none;
+  }
+  .metro-line:nth-child(even) .station-tag{top:auto; bottom:-26px;}
+
+  /* line colors */
+  .l-array .track{background:var(--c-array);} .l-array .line-label{color:var(--c-array);} .l-array .station{border-color:var(--c-array); color:var(--c-array);}
+  .l-search .track{background:var(--c-search);} .l-search .line-label{color:var(--c-search);} .l-search .station{border-color:var(--c-search); color:var(--c-search);}
+  .l-stack .track{background:var(--c-stack);} .l-stack .line-label{color:var(--c-stack);} .l-stack .station{border-color:var(--c-stack); color:var(--c-stack);}
+  .l-list .track{background:var(--c-list);} .l-list .line-label{color:var(--c-list);} .l-list .station{border-color:var(--c-list); color:var(--c-list);}
+  .l-tree .track{background:var(--c-tree);} .l-tree .line-label{color:var(--c-tree);} .l-tree .station{border-color:var(--c-tree); color:var(--c-tree);}
+  .l-heap .track{background:var(--c-heap);} .l-heap .line-label{color:var(--c-heap);} .l-heap .station{border-color:var(--c-heap); color:var(--c-heap);}
+  .l-back .track{background:var(--c-back);} .l-back .line-label{color:var(--c-back);} .l-back .station{border-color:var(--c-back); color:var(--c-back);}
+  .l-dp .track{background:var(--c-dp);} .l-dp .line-label{color:var(--c-dp);} .l-dp .station{border-color:var(--c-dp); color:var(--c-dp);}
+  .l-adv .track{background:var(--c-adv);} .l-adv .line-label{color:var(--c-adv);} .l-adv .station{border-color:var(--c-adv); color:var(--c-adv);}
+  .l-bit .track{background:var(--c-bit);} .l-bit .line-label{color:var(--c-bit);} .l-bit .station{border-color:var(--c-bit); color:var(--c-bit);}
+
+  .map-scroll-hint{
+    text-align:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    color:var(--text-faint);
+    margin-top:8px;
+    display:none;
+  }
+  @media (max-width:880px){
+    .map-scroll-hint{display:block;}
+    .map-inner{overflow-x:auto; padding-bottom:8px;}
+    .metro-line{min-width:760px;}
+  }
+
+  /* ===== INTERCHANGE HUB ===== */
+  .hub{
+    max-width:1180px;
+    margin:60px auto 0;
+    padding:0 24px;
+  }
+  .hub-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:12px;
+  }
+  .hub-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    font-size:13px;
+    color:var(--text-dim);
+  }
+  .hub-card .combo{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:12.5px;
+    color:var(--text);
+    margin-bottom:5px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .dot{width:8px; height:8px; border-radius:50%; display:inline-block; flex-shrink:0;}
+  .arrow{color:var(--text-faint);}
+
+  /* ===== RECOGNITION TABLE ===== */
+  .decoder{
+    max-width:1180px;
+    margin:60px auto 0;
+    padding:0 24px;
+  }
+  .decoder-table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    font-size:13.5px;
+  }
+  .decoder-table thead th{
+    text-align:left;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    padding:14px 16px;
+    border-bottom:1px solid var(--line);
+    background:var(--bg-soft);
+  }
+  .decoder-table td{
+    padding:12px 16px;
+    border-bottom:1px solid var(--line);
+    color:var(--text-dim);
+    vertical-align:top;
+  }
+  .decoder-table tr:last-child td{border-bottom:none;}
+  .decoder-table td.pat{
+    color:var(--text);
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .decoder-table td.sig{font-style:italic; color:var(--text-faint);}
+
+  /* ===== PATTERN CARDS ===== */
+  .cards-section{
+    max-width:1180px;
+    margin:64px auto 0;
+    padding:0 24px;
+  }
+  .category-block{
+    margin-bottom:48px;
+  }
+  .category-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:16px;
+  }
+  .category-head .bar{
+    width:5px;
+    height:22px;
+    border-radius:3px;
+  }
+  .category-head h2{
+    font-family:'JetBrains Mono',monospace;
+    font-size:16px;
+    letter-spacing:.5px;
+  }
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+    gap:14px;
+  }
+  .pcard{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:18px 18px 16px;
+    position:relative;
+    overflow:hidden;
+  }
+  .pcard::before{
+    content:'';
+    position:absolute;
+    top:0; left:0; right:0;
+    height:3px;
+  }
+  .pcard h3{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14.5px;
+    margin-bottom:10px;
+    padding-right:60px;
+  }
+  .complexity-badge{
+    position:absolute;
+    top:18px;
+    right:18px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    color:var(--text-faint);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:2px 7px;
+  }
+  .pcard .label{
+    font-size:10px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    margin-top:12px;
+    margin-bottom:4px;
+    font-weight:600;
+  }
+  .pcard .label:first-of-type{margin-top:0;}
+  .pcard p, .pcard ul{
+    font-size:12.8px;
+    color:var(--text-dim);
+  }
+  .pcard ul{padding-left:16px;}
+  .pcard ul li{margin-bottom:2px;}
+  .pcard .examples{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--text-faint);
+  }
+
+  /* footer */
+  .footer{
+    max-width:1180px;
+    margin:70px auto 0;
+    padding:24px;
+    text-align:center;
+    color:var(--text-faint);
+    font-size:12px;
+    font-family:'JetBrains Mono',monospace;
+    border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">Coding Interview Reference</div>
+  <h1>THE DSA PATTERN MAP</h1>
+  <p>Every classic interview problem reduces to one of ~35 techniques across 10 families. Learn the map, not the problems — and you can route any new question to a technique within seconds.</p>
+  <div class="stamp">10 lines · 35 stations · 7 interchanges</div>
+</div>
+
+<div class="howto">
+  <div class="step"><div class="num">01</div><p>Scan the metro map below — each colored line is a problem family, each dot is a technique.</p></div>
+  <div class="step"><div class="num">02</div><p>Use the Signal Decoder to match a problem's wording to the right station instantly.</p></div>
+  <div class="step"><div class="num">03</div><p>Jump to the detail card for the technique: when to use it, complexity, and example problems.</p></div>
+</div>
+
+<!-- ============ METRO MAP ============ -->
+<div class="map-wrap">
+  <div class="map-title">Line Map</div>
+  <div class="map-inner">
+
+    <div class="metro-line l-array">
+      <div class="line-label">ARRAY &amp; STRING<span class="sub">contiguous data</span></div>
+      <div class="track">
+        <div class="station" title="Two Pointers"><span class="station-tag">Two Pointers</span></div>
+        <div class="station" title="Sliding Window (Fixed)"><span class="station-tag">Window (Fixed)</span></div>
+        <div class="station interchange" title="Sliding Window (Variable)"><span class="station-tag">Window (Variable)</span></div>
+        <div class="station interchange" title="Prefix Sum + HashMap"><span class="station-tag">Prefix Sum + Map</span></div>
+        <div class="station" title="Kadane's Algorithm"><span class="station-tag">Kadane's</span></div>
+        <div class="station" title="Cyclic Sort"><span class="station-tag">Cyclic Sort</span></div>
+      </div>
+    </div>
+
+    <div class="metro-line l-search">
+      <div class="line-label">HASH &amp; SEARCH<span class="sub">lookup &amp; locate</span></div>
+      <div class="track">
+        <div class="station" title="HashMap Frequency"><span class="station-tag">Frequency Map</span></div>
+        <div class="station" title="Two Sum Pattern"><span class="station-tag">Two Sum</span></div>
+        <div class="station" title="Binary Search (Classic)"><span class="station-tag">Binary Search</span></div>
+        <div class="station interchange" title="Binary Search on Answer"><span class="station-tag">BS on Answer</span></div>
+        <div class="station" title="Modified Binary Search"><span class="station-tag">Modified BS</span></div>
+      </div>
+    </div>
+
+    <div class="metro-line l-stack">
+      <div class="line-label">STACK &amp; QUEUE<span class="sub">order &amp; nearest</span></div>
+      <div class="track">
+        <div class="station" title="Monotonic Stack"><span class="station-tag">Monotonic Stack</span></div>
+        <div class="station" title="Monotonic Deque"><span class="station-tag">Monotonic Deque</span></div>
+        <div class="station" title="Stack for Parsing"><span class="station-tag">Parsing Stack</span></div>
+        <div class="station" title="Queue / BFS Level Order"><span class="station-tag">BFS Queue</span></div>
+      </div>
+    </div>
+
+    <div class="metro-line l-list">
+      <div class="line-label">LINKED LIST<span class="sub">pointer surgery</span></div>
+      <div class="track">
+        <div class="station" title="Fast & Slow Pointers"><span class="station-tag">Fast &amp; Slow</span></div>
+        <div class="station" title="In-place Reversal"><span class="station-tag">In-place Reversal</span></div>
+        <div class="station interchange" title="Merge Technique"><span class="station-tag">Merge Lists</span></div>
+      </div>
+    </div>
+
+    <div class="metro-line l-tree">
+      <div class="line-label">TREE &amp; GRAPH<span class="sub">connections</span></div>
+      <div class="track">
+        <div class="station" title="Tree DFS"><span class="station-tag">Tree DFS</span></div>
+        <div class="station" title="Tree BFS"><span class="station-tag">Tree BFS</span></div>
+        <div class="station" title="Graph BFS/DFS"><span class="station-tag">Graph BFS/DFS</span></div>
+        <div class="station" title="Topological Sort"><span class="station-tag">Topo Sort</span></div>
+        <div class="station interchange" title="Union Find (DSU)"><span class="station-tag">Union Find</span></div>
+        <div class="station" title="Dijkstra / Shortest Path"><span class="station-tag">Dijkstra</span></div>
+      </div>
+    </div>
+
+    <div class="metro-line l-heap">
+      <div class="line-label">HEAP<span class="sub">priority access</span></div>
+      <div class="track">
+        <div class="station" title="Top K Elements"><span class="station-tag">Top K</span></div>
+        <div class="station" title="Two Heaps"><span class="station-tag">Two Heaps</span></div>
+        <div class="station interchange" title="K-way Merge"><span class="station-tag">K-way Merge</span></div>
+      </div>
+    </div>
+
+    <div class="metro-line l-back">
+      <div class="line-label">RECURSION<span class="sub">explore &amp; undo</span></div>
+      <div class="track">
+        <div class="station" title="Subsets / Combinations"><span class="station-tag">Subsets</span></div>
+        <div class="station" title="Permutations"><span class="station-tag">Permutations</span></div>
+        <div class="station interchange" title="Backtracking with Pruning"><span class="station-tag">Backtracking</span></div>
+      </div>
+    </div>
+
+    <div class="metro-line l-dp">
+      <div class="line-label">DYNAMIC PROG<span class="sub">overlapping subproblems</span></div>
+      <div class="track">
+        <div class="station" title="0/1 Knapsack"><span class="station-tag">0/1 Knapsack</span></div>
+        <div class="station" title="Unbounded Knapsack"><span class="station-tag">Unbounded Knap.</span></div>
+        <div class="station" title="LCS Family"><span class="station-tag">LCS Family</span></div>
+        <div class="station interchange" title="Longest Increasing Subsequence"><span class="station-tag">LIS</span></div>
+        <div class="station" title="Matrix / Grid DP"><span class="station-tag">Grid DP</span></div>
+        <div class="station" title="Palindromic DP"><span class="station-tag">Palindromic DP</span></div>
+        <div class="station" title="DP on Trees / Bitmask DP"><span class="station-tag">Bitmask / Tree DP</span></div>
+      </div>
+    </div>
+
+    <div class="metro-line l-adv">
+      <div class="line-label">ADVANCED DS<span class="sub">range &amp; prefix</span></div>
+      <div class="track">
+        <div class="station interchange" title="Trie"><span class="station-tag">Trie</span></div>
+        <div class="station" title="Segment Tree / Fenwick Tree"><span class="station-tag">Segment Tree</span></div>
+        <div class="station" title="Sparse Table"><span class="station-tag">Sparse Table</span></div>
+      </div>
+    </div>
+
+    <div class="metro-line l-bit">
+      <div class="line-label">BIT &amp; MATH<span class="sub">low-level tricks</span></div>
+      <div class="track">
+        <div class="station" title="XOR Tricks"><span class="station-tag">XOR Tricks</span></div>
+        <div class="station" title="Bit Masking / State Compression"><span class="station-tag">Bit Masking</span></div>
+        <div class="station" title="Number Theory"><span class="station-tag">Number Theory</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="map-scroll-hint">← scroll horizontally on small screens →</div>
+</div>
+
+<!-- ============ INTERCHANGE HUB ============ -->
+<div class="hub">
+  <div class="map-title">Interchange Hub — patterns that pair up</div>
+  <div class="hub-grid">
+    <div class="hub-card">
+      <div class="combo"><span class="dot" style="background:var(--c-array)"></span>Sliding Window <span class="arrow">+</span> HashMap</div>
+      Variable window tracking character/element frequency — "longest substring with K distinct characters".
+    </div>
+    <div class="hub-card">
+      <div class="combo"><span class="dot" style="background:var(--c-heap)"></span>Heap <span class="arrow">+</span> Linked List</div>
+      K-way merge uses a min-heap to pick the next smallest head across K sorted lists.
+    </div>
+    <div class="hub-card">
+      <div class="combo"><span class="dot" style="background:var(--c-dp)"></span>Binary Search <span class="arrow">+</span> DP</div>
+      LIS in O(n log n) replaces the O(n²) DP transition with a binary search over a "tails" array.
+    </div>
+    <div class="hub-card">
+      <div class="combo"><span class="dot" style="background:var(--c-tree)"></span>DFS <span class="arrow">+</span> Backtracking</div>
+      Path enumeration on trees/graphs/grids that must undo a choice before trying the next one.
+    </div>
+    <div class="hub-card">
+      <div class="combo"><span class="dot" style="background:var(--c-tree)"></span>Union Find <span class="arrow">+</span> Greedy</div>
+      Kruskal's MST: sort edges, greedily add if endpoints aren't already connected (DSU check).
+    </div>
+    <div class="hub-card">
+      <div class="combo"><span class="dot" style="background:var(--c-array)"></span>Prefix Sum <span class="arrow">+</span> Binary Search</div>
+      Range queries over sorted/monotonic prefix sums — find boundary index fast.
+    </div>
+    <div class="hub-card">
+      <div class="combo"><span class="dot" style="background:var(--c-adv)"></span>Trie <span class="arrow">+</span> DFS/Backtracking</div>
+      Word Search II — walk the grid with DFS while pruning against a Trie of the dictionary.
+    </div>
+  </div>
+</div>
+
+<!-- ============ SIGNAL DECODER ============ -->
+<div class="decoder">
+  <div class="map-title">Signal Decoder — wording → pattern</div>
+  <table class="decoder-table">
+    <thead><tr><th>If the problem says…</th><th>Pattern</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td class="sig">"contiguous subarray", sum or product condition</td><td class="pat">Sliding Window / Prefix Sum</td><td>All positive → window. Negatives present → prefix sum + map.</td></tr>
+      <tr><td class="sig">"count subarrays with sum = K"</td><td class="pat">Prefix Sum + HashMap</td><td>Need frequency of prefix sums seen so far.</td></tr>
+      <tr><td class="sig">"sorted array", find a pair/triplet</td><td class="pat">Two Pointers</td><td>Sorted order lets you move pointers inward instead of nested loops.</td></tr>
+      <tr><td class="sig">"smallest / longest window satisfying…"</td><td class="pat">Sliding Window</td><td>Expand right, shrink left when condition breaks.</td></tr>
+      <tr><td class="sig">"maximum sum contiguous subarray"</td><td class="pat">Kadane's Algorithm</td><td>Local running sum reset on negative dip below zero.</td></tr>
+      <tr><td class="sig">"numbers from 1 to n", find missing/duplicate</td><td class="pat">Cyclic Sort</td><td>Array values map directly to indices.</td></tr>
+      <tr><td class="sig">"next greater / smaller element"</td><td class="pat">Monotonic Stack</td><td>Stack keeps a strictly increasing/decreasing order to answer in O(1) amortized.</td></tr>
+      <tr><td class="sig">"maximum in every window of size K"</td><td class="pat">Monotonic Deque</td><td>Deque drops smaller elements that can never become the max.</td></tr>
+      <tr><td class="sig">"valid parentheses", nested structure</td><td class="pat">Stack for Parsing</td><td>LIFO matches the nesting order of brackets/tags.</td></tr>
+      <tr><td class="sig">"cycle in a linked list", "middle of list"</td><td class="pat">Fast &amp; Slow Pointers</td><td>Two speeds meet inside a cycle; slow lands on the middle.</td></tr>
+      <tr><td class="sig">"reverse every K nodes"</td><td class="pat">In-place Reversal</td><td>Rewire next pointers without extra space.</td></tr>
+      <tr><td class="sig">"level order traversal", "minimum depth"</td><td class="pat">Tree / Graph BFS</td><td>BFS explores layer by layer — shortest path in unweighted graphs.</td></tr>
+      <tr><td class="sig">"course prerequisites", "build order"</td><td class="pat">Topological Sort</td><td>Dependency resolution on a DAG.</td></tr>
+      <tr><td class="sig">"number of connected components / provinces"</td><td class="pat">Union Find or Graph DFS</td><td>DSU is faster for dynamic connectivity / many queries.</td></tr>
+      <tr><td class="sig">"cheapest / shortest path with weights"</td><td class="pat">Dijkstra</td><td>Greedy + min-heap for non-negative weighted shortest paths.</td></tr>
+      <tr><td class="sig">"Kth largest / closest K points"</td><td class="pat">Top K (Heap)</td><td>Maintain a heap of size K instead of sorting everything.</td></tr>
+      <tr><td class="sig">"median of a data stream"</td><td class="pat">Two Heaps</td><td>Max-heap for lower half, min-heap for upper half, balance sizes.</td></tr>
+      <tr><td class="sig">"merge K sorted lists/arrays"</td><td class="pat">K-way Merge (Heap)</td><td>Min-heap always pops the globally smallest current candidate.</td></tr>
+      <tr><td class="sig">"all subsets / combinations / permutations"</td><td class="pat">Backtracking</td><td>Build a choice tree, prune invalid branches early.</td></tr>
+      <tr><td class="sig">"minimum number of coins", reusable items</td><td class="pat">Unbounded Knapsack</td><td>Same item can be picked multiple times.</td></tr>
+      <tr><td class="sig">"partition into two equal subsets"</td><td class="pat">0/1 Knapsack</td><td>Each item used at most once — include or exclude.</td></tr>
+      <tr><td class="sig">"longest common subsequence / edit distance"</td><td class="pat">LCS Family DP</td><td>2D table comparing prefixes of two sequences.</td></tr>
+      <tr><td class="sig">"longest increasing subsequence"</td><td class="pat">LIS (DP or Patience+BS)</td><td>O(n²) DP, or O(n log n) with binary search on tails array.</td></tr>
+      <tr><td class="sig">"minimum path sum in a grid"</td><td class="pat">Matrix / Grid DP</td><td>Each cell depends on top and left neighbors.</td></tr>
+      <tr><td class="sig">"longest palindromic substring"</td><td class="pat">Palindromic DP / Expand Around Center</td><td>dp[i][j] true if s[i]==s[j] and inner is palindrome.</td></tr>
+      <tr><td class="sig">"minimize the maximum" / "maximize the minimum"</td><td class="pat">Binary Search on Answer</td><td>Feasibility is monotonic — binary search the answer space, not the array.</td></tr>
+      <tr><td class="sig">"search in rotated sorted array"</td><td class="pat">Modified Binary Search</td><td>One half is always properly sorted — decide which half to keep.</td></tr>
+      <tr><td class="sig">"autocomplete", "longest common prefix"</td><td class="pat">Trie</td><td>Shared prefixes stored once across all words.</td></tr>
+      <tr><td class="sig">"range sum/min query with updates"</td><td class="pat">Segment Tree / Fenwick Tree</td><td>O(log n) update and query instead of O(n) rebuild.</td></tr>
+      <tr><td class="sig">"appears once, others appear twice"</td><td class="pat">XOR Trick</td><td>a ^ a = 0, so pairs cancel out.</td></tr>
+      <tr><td class="sig">small N (≤ ~20) and "all subsets of state"</td><td class="pat">Bitmask DP</td><td>Encode subset membership as bits of an integer.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============ DETAIL CARDS ============ -->
+<div class="cards-section">
+
+  <div class="category-block">
+    <div class="category-head"><div class="bar" style="background:var(--c-array)"></div><h2 style="color:var(--c-array)">Array &amp; String</h2></div>
+    <div class="card-grid">
+
+      <div class="pcard" style="--accent:var(--c-array)"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-array)"></div>
+        <h3>Two Pointers</h3><span class="complexity-badge">O(n)</span>
+        <p class="label">Use when</p><p>Array is sorted, or you need pairs/triplets summing to a target, or in-place dedup.</p>
+        <p class="label">Examples</p><p class="examples">Two Sum II · 3Sum · Container With Most Water · Remove Duplicates</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-array)"></div>
+        <h3>Sliding Window (Fixed)</h3><span class="complexity-badge">O(n)</span>
+        <p class="label">Use when</p><p>Subarray of exactly size K — compute once, then slide by subtracting/adding one element.</p>
+        <p class="label">Examples</p><p class="examples">Max Sum Subarray of Size K · Average of Subarrays</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-array)"></div>
+        <h3>Sliding Window (Variable)</h3><span class="complexity-badge">O(n)</span>
+        <p class="label">Use when</p><p>Find smallest/longest window meeting a condition; works cleanly when all values are positive.</p>
+        <p class="label">Examples</p><p class="examples">Longest Substring Without Repeats · Min Window Substring · Longest Subarray Sum ≤ K (positives)</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-array)"></div>
+        <h3>Prefix Sum + HashMap</h3><span class="complexity-badge">O(n)</span>
+        <p class="label">Use when</p><p>Need count or existence of a subarray summing to K — works with negative numbers, unlike windows.</p>
+        <p class="label">Examples</p><p class="examples">Subarray Sum Equals K · Continuous Subarray Sum · Longest Subarray with Sum K (general)</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-array)"></div>
+        <h3>Kadane's Algorithm</h3><span class="complexity-badge">O(n)</span>
+        <p class="label">Use when</p><p>Maximum (or minimum) sum contiguous subarray — keep a running sum, drop it once it turns negative.</p>
+        <p class="label">Examples</p><p class="examples">Maximum Subarray · Maximum Product Subarray · Max Circular Subarray Sum</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-array)"></div>
+        <h3>Cyclic Sort</h3><span class="complexity-badge">O(n)</span>
+        <p class="label">Use when</p><p>Array holds values in range 1..n (or 0..n-1) — place each value at its index in one pass.</p>
+        <p class="label">Examples</p><p class="examples">Find Missing Number · Find All Duplicates · First Missing Positive</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-head"><div class="bar" style="background:var(--c-search)"></div><h2 style="color:var(--c-search)">Hash &amp; Search</h2></div>
+    <div class="card-grid">
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-search)"></div>
+        <h3>HashMap Frequency</h3><span class="complexity-badge">O(n)</span>
+        <p class="label">Use when</p><p>Counting occurrences, grouping anagrams, or checking duplicates fast.</p>
+        <p class="label">Examples</p><p class="examples">Group Anagrams · Top K Frequent Elements · Valid Anagram</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-search)"></div>
+        <h3>Two Sum Pattern</h3><span class="complexity-badge">O(n) / O(n log n)</span>
+        <p class="label">Use when</p><p>Unsorted array → HashMap (store complements). Sorted array → Two Pointers from both ends.</p>
+        <p class="label">Examples</p><p class="examples">Two Sum · Two Sum II (sorted) · Pair with Given Difference</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-search)"></div>
+        <h3>Binary Search (Classic)</h3><span class="complexity-badge">O(log n)</span>
+        <p class="label">Use when</p><p>Searching a sorted, monotonic space for an exact value or insertion point.</p>
+        <p class="label">Examples</p><p class="examples">Search Insert Position · First/Last Position of Element</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-search)"></div>
+        <h3>Binary Search on Answer</h3><span class="complexity-badge">O(n log(range))</span>
+        <p class="label">Use when</p><p>You're asked to "minimize the maximum" or "maximize the minimum" and feasibility is monotonic in the answer.</p>
+        <p class="label">Examples</p><p class="examples">Koko Eating Bananas · Capacity to Ship Packages · Split Array Largest Sum</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-search)"></div>
+        <h3>Modified Binary Search</h3><span class="complexity-badge">O(log n)</span>
+        <p class="label">Use when</p><p>Sorted array is rotated, has duplicates, or you're searching a 2D sorted matrix / finding a peak.</p>
+        <p class="label">Examples</p><p class="examples">Search in Rotated Sorted Array · Find Peak Element · Search a 2D Matrix</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-head"><div class="bar" style="background:var(--c-stack)"></div><h2 style="color:var(--c-stack)">Stack &amp; Queue</h2></div>
+    <div class="card-grid">
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-stack)"></div>
+        <h3>Monotonic Stack</h3><span class="complexity-badge">O(n)</span>
+        <p class="label">Use when</p><p>Nearest greater/smaller element to the left or right of each index.</p>
+        <p class="label">Examples</p><p class="examples">Next Greater Element · Daily Temperatures · Largest Rectangle in Histogram</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-stack)"></div>
+        <h3>Monotonic Deque</h3><span class="complexity-badge">O(n)</span>
+        <p class="label">Use when</p><p>Need the max/min across every sliding window of size K.</p>
+        <p class="label">Examples</p><p class="examples">Sliding Window Maximum · Shortest Subarray with Sum at Least K</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-stack)"></div>
+        <h3>Stack for Parsing</h3><span class="complexity-badge">O(n)</span>
+        <p class="label">Use when</p><p>Nested structures — brackets, expressions, recursive string decoding.</p>
+        <p class="label">Examples</p><p class="examples">Valid Parentheses · Decode String · Basic Calculator</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-stack)"></div>
+        <h3>Queue / BFS Level Order</h3><span class="complexity-badge">O(V+E)</span>
+        <p class="label">Use when</p><p>Shortest path or distance in an unweighted graph/grid, or tree level-order processing.</p>
+        <p class="label">Examples</p><p class="examples">Binary Tree Level Order · Rotting Oranges · Word Ladder</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-head"><div class="bar" style="background:var(--c-list)"></div><h2 style="color:var(--c-list)">Linked List</h2></div>
+    <div class="card-grid">
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-list)"></div>
+        <h3>Fast &amp; Slow Pointers</h3><span class="complexity-badge">O(n)</span>
+        <p class="label">Use when</p><p>Cycle detection, finding the middle node, or detecting a repeating sequence (Floyd's algorithm).</p>
+        <p class="label">Examples</p><p class="examples">Linked List Cycle · Middle of Linked List · Happy Number</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-list)"></div>
+        <h3>In-place Reversal</h3><span class="complexity-badge">O(n)</span>
+        <p class="label">Use when</p><p>Reverse a list, a sublist, or every group of K nodes without extra space.</p>
+        <p class="label">Examples</p><p class="examples">Reverse Linked List · Reverse Nodes in K-Group</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-list)"></div>
+        <h3>Merge Technique</h3><span class="complexity-badge">O(n) / O(n log k)</span>
+        <p class="label">Use when</p><p>Combining two sorted lists directly, or K lists via a heap (interchange with Heap line).</p>
+        <p class="label">Examples</p><p class="examples">Merge Two Sorted Lists · Merge K Sorted Lists</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-head"><div class="bar" style="background:var(--c-tree)"></div><h2 style="color:var(--c-tree)">Tree &amp; Graph</h2></div>
+    <div class="card-grid">
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-tree)"></div>
+        <h3>Tree DFS</h3><span class="complexity-badge">O(n)</span>
+        <p class="label">Use when</p><p>Recursive path/structure problems — pre/in/post-order, root-to-leaf paths.</p>
+        <p class="label">Examples</p><p class="examples">Path Sum · Diameter of Binary Tree · Validate BST</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-tree)"></div>
+        <h3>Tree BFS</h3><span class="complexity-badge">O(n)</span>
+        <p class="label">Use when</p><p>Level-by-level processing — level order, min depth, right side view, zigzag traversal.</p>
+        <p class="label">Examples</p><p class="examples">Binary Tree Right Side View · Min Depth of Binary Tree</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-tree)"></div>
+        <h3>Graph BFS / DFS</h3><span class="complexity-badge">O(V+E)</span>
+        <p class="label">Use when</p><p>Connected components, flood fill, islands, or any reachability question.</p>
+        <p class="label">Examples</p><p class="examples">Number of Islands · Clone Graph · Pacific Atlantic Water Flow</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-tree)"></div>
+        <h3>Topological Sort</h3><span class="complexity-badge">O(V+E)</span>
+        <p class="label">Use when</p><p>Ordering tasks with dependencies on a Directed Acyclic Graph (Kahn's algorithm or DFS post-order).</p>
+        <p class="label">Examples</p><p class="examples">Course Schedule I &amp; II · Alien Dictionary</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-tree)"></div>
+        <h3>Union Find (DSU)</h3><span class="complexity-badge">O(α(n)) per op</span>
+        <p class="label">Use when</p><p>Dynamic connectivity queries, cycle detection in undirected graphs, or Kruskal's MST (interchange with Greedy).</p>
+        <p class="label">Examples</p><p class="examples">Number of Provinces · Redundant Connection · Accounts Merge</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-tree)"></div>
+        <h3>Dijkstra / Shortest Path</h3><span class="complexity-badge">O(E log V)</span>
+        <p class="label">Use when</p><p>Weighted graph, all non-negative edges, need shortest distance from a source.</p>
+        <p class="label">Examples</p><p class="examples">Network Delay Time · Cheapest Flights Within K Stops</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-head"><div class="bar" style="background:var(--c-heap)"></div><h2 style="color:var(--c-heap)">Heap / Priority Queue</h2></div>
+    <div class="card-grid">
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-heap)"></div>
+        <h3>Top K Elements</h3><span class="complexity-badge">O(n log k)</span>
+        <p class="label">Use when</p><p>Need the K largest/smallest/closest items without fully sorting the data.</p>
+        <p class="label">Examples</p><p class="examples">Kth Largest Element · K Closest Points to Origin</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-heap)"></div>
+        <h3>Two Heaps</h3><span class="complexity-badge">O(log n) per op</span>
+        <p class="label">Use when</p><p>Need a running median or to balance a stream into two halves.</p>
+        <p class="label">Examples</p><p class="examples">Find Median from Data Stream · Sliding Window Median</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-heap)"></div>
+        <h3>K-way Merge</h3><span class="complexity-badge">O(n log k)</span>
+        <p class="label">Use when</p><p>Merging K sorted lists/arrays — min-heap always yields the next smallest candidate.</p>
+        <p class="label">Examples</p><p class="examples">Merge K Sorted Lists · Smallest Range Covering K Lists</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-head"><div class="bar" style="background:var(--c-back)"></div><h2 style="color:var(--c-back)">Recursion &amp; Backtracking</h2></div>
+    <div class="card-grid">
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-back)"></div>
+        <h3>Subsets / Combinations</h3><span class="complexity-badge">O(2ⁿ)</span>
+        <p class="label">Use when</p><p>Generate every subset or combination — include/exclude each element.</p>
+        <p class="label">Examples</p><p class="examples">Subsets · Combination Sum · Letter Combinations of Phone Number</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-back)"></div>
+        <h3>Permutations</h3><span class="complexity-badge">O(n!)</span>
+        <p class="label">Use when</p><p>Every arrangement of elements matters — order changes the result.</p>
+        <p class="label">Examples</p><p class="examples">Permutations · N-Queens</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-back)"></div>
+        <h3>Backtracking with Pruning</h3><span class="complexity-badge">Exponential, pruned</span>
+        <p class="label">Use when</p><p>Constraint satisfaction — invalid partial states should be abandoned early to cut the search space.</p>
+        <p class="label">Examples</p><p class="examples">Sudoku Solver · Word Search · Palindrome Partitioning</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-head"><div class="bar" style="background:var(--c-dp)"></div><h2 style="color:var(--c-dp)">Dynamic Programming</h2></div>
+    <div class="card-grid">
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-dp)"></div>
+        <h3>0/1 Knapsack</h3><span class="complexity-badge">O(n·W)</span>
+        <p class="label">Use when</p><p>Each item can be picked at most once — include it or skip it.</p>
+        <p class="label">Examples</p><p class="examples">Partition Equal Subset Sum · Target Sum · 0/1 Knapsack</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-dp)"></div>
+        <h3>Unbounded Knapsack</h3><span class="complexity-badge">O(n·W)</span>
+        <p class="label">Use when</p><p>Items can be reused unlimited times — coin change, rod cutting.</p>
+        <p class="label">Examples</p><p class="examples">Coin Change · Coin Change II · Rod Cutting</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-dp)"></div>
+        <h3>LCS Family</h3><span class="complexity-badge">O(m·n)</span>
+        <p class="label">Use when</p><p>Comparing two sequences — common subsequence, edit distance, string interleaving.</p>
+        <p class="label">Examples</p><p class="examples">Longest Common Subsequence · Edit Distance · Distinct Subsequences</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-dp)"></div>
+        <h3>Longest Increasing Subsequence</h3><span class="complexity-badge">O(n²) or O(n log n)</span>
+        <p class="label">Use when</p><p>Need the longest strictly increasing run — optimize with binary search over a "tails" array (interchange with Binary Search).</p>
+        <p class="label">Examples</p><p class="examples">Longest Increasing Subsequence · Russian Doll Envelopes</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-dp)"></div>
+        <h3>Matrix / Grid DP</h3><span class="complexity-badge">O(m·n)</span>
+        <p class="label">Use when</p><p>Each cell's answer depends on neighboring cells (usually top and left).</p>
+        <p class="label">Examples</p><p class="examples">Unique Paths · Minimum Path Sum · Dungeon Game</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-dp)"></div>
+        <h3>Palindromic DP</h3><span class="complexity-badge">O(n²)</span>
+        <p class="label">Use when</p><p>Substring/subsequence palindrome questions — dp[i][j] depends on dp[i+1][j-1].</p>
+        <p class="label">Examples</p><p class="examples">Longest Palindromic Substring · Palindromic Substrings Count</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-dp)"></div>
+        <h3>DP on Trees / Bitmask DP</h3><span class="complexity-badge">O(n) / O(2ⁿ·n)</span>
+        <p class="label">Use when</p><p>State naturally compresses into a tree node or a small subset (state ≤ ~20 elements).</p>
+        <p class="label">Examples</p><p class="examples">House Robber III · Traveling Salesman Problem</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-head"><div class="bar" style="background:var(--c-adv)"></div><h2 style="color:var(--c-adv)">Advanced Data Structures</h2></div>
+    <div class="card-grid">
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-adv)"></div>
+        <h3>Trie</h3><span class="complexity-badge">O(L) per word</span>
+        <p class="label">Use when</p><p>Prefix-based lookups — autocomplete, dictionary search, longest common prefix.</p>
+        <p class="label">Examples</p><p class="examples">Implement Trie · Word Search II · Longest Word in Dictionary</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-adv)"></div>
+        <h3>Segment Tree / Fenwick Tree</h3><span class="complexity-badge">O(log n) per op</span>
+        <p class="label">Use when</p><p>Range sum/min/max queries combined with point or range updates.</p>
+        <p class="label">Examples</p><p class="examples">Range Sum Query — Mutable · Count of Smaller Numbers After Self</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-adv)"></div>
+        <h3>Sparse Table</h3><span class="complexity-badge">O(1) query, O(n log n) build</span>
+        <p class="label">Use when</p><p>Range min/max queries on a static (non-changing) array — no updates needed.</p>
+        <p class="label">Examples</p><p class="examples">Range Minimum Query (static)</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-head"><div class="bar" style="background:var(--c-bit)"></div><h2 style="color:var(--c-bit)">Bit Manipulation &amp; Math</h2></div>
+    <div class="card-grid">
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-bit)"></div>
+        <h3>XOR Tricks</h3><span class="complexity-badge">O(n)</span>
+        <p class="label">Use when</p><p>Find the single non-duplicated number, or missing number — pairs cancel via XOR.</p>
+        <p class="label">Examples</p><p class="examples">Single Number · Missing Number</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-bit)"></div>
+        <h3>Bit Masking / State Compression</h3><span class="complexity-badge">O(2ⁿ)</span>
+        <p class="label">Use when</p><p>Small N (≤ ~20) where each bit represents whether an element is "used" in the current state.</p>
+        <p class="label">Examples</p><p class="examples">Partition to K Equal Sum Subsets · Shortest Path Visiting All Nodes</p>
+      </div>
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--c-bit)"></div>
+        <h3>Number Theory</h3><span class="complexity-badge">varies</span>
+        <p class="label">Use when</p><p>GCD/LCM, prime sieves, or modular exponentiation come up directly.</p>
+        <p class="label">Examples</p><p class="examples">Sieve of Eratosthenes · Greatest Common Divisor of Strings</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-head"><div class="bar" style="background:#888"></div><h2 style="color:#aaa">Greedy &amp; Intervals</h2></div>
+    <div class="card-grid">
+
+      <div class="pcard"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#888"></div>
+        <h3>Sorting + Greedy (Intervals)</h3><span class="complexity-badge">O(n log n)</span>
+        <p class="label">Use when</p><p>Merging, scheduling, or selecting intervals — sort by start (or end) time first.</p>
+        <p class="label">Examples</p><p class="examples">Merge Intervals · Non-overlapping Intervals · Meeting Rooms II</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  DSA Pattern Map — built for interview prep · 10 lines, 35 stations, 7 interchanges<br>
+  When stuck on a new problem: name the data shape → check the matching line → scan its stations.
+</div>
+
+</body>
+</html>
