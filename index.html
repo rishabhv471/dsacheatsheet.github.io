@@ -486,6 +486,46 @@
   .pcard ul li{margin-bottom:2px;}
   .pcard .examples{ font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--text-faint); }
 
+  /* ===== PRACTICE CHECKLIST (inside pattern cards) ===== */
+  .practice-list{ list-style:none; padding:0; margin-top:2px; }
+  .practice-list li{ margin-bottom:5px; }
+  .plink{
+    display:flex; align-items:center; gap:7px;
+    font-size:12.3px; cursor:pointer;
+  }
+  .plink input[type="checkbox"]{
+    width:14px; height:14px; accent-color:#2ecc71; cursor:pointer; flex-shrink:0;
+  }
+  .plink a{ color:var(--text-dim); text-decoration:none; border-bottom:1px dotted var(--text-faint); }
+  .plink a:hover{ color:var(--text); border-bottom-color:var(--text); }
+  .plink input:checked ~ a{ color:var(--text-faint); text-decoration:line-through; border-bottom:none; }
+  .diff{
+    font-family:'JetBrains Mono',monospace;
+    font-size:9.5px;
+    padding:1px 6px;
+    border-radius:5px;
+    margin-left:auto;
+    flex-shrink:0;
+  }
+  .diff-e{ color:#2ecc71; background:rgba(46,204,113,0.12); }
+  .diff-m{ color:#ffb627; background:rgba(255,182,39,0.12); }
+  .diff-h{ color:#ff3d81; background:rgba(255,61,129,0.12); }
+
+  /* ===== PROGRESS BAR (hero) ===== */
+  .progress-wrap{
+    max-width:420px; margin:24px auto 0;
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--text-faint);
+  }
+  .progress-bar{
+    width:100%; height:8px; border-radius:6px; background:var(--card);
+    border:1px solid var(--line); overflow:hidden; margin-top:6px;
+  }
+  .progress-fill{
+    height:100%; width:0%; border-radius:6px;
+    background:linear-gradient(90deg,#00d9ff,#a66bff,#ff6b4a);
+    transition:width .3s ease;
+  }
+
   .footer{
     max-width:1180px; margin:70px auto 0; padding:24px; text-align:center;
     color:var(--text-faint); font-size:12px; font-family:'JetBrains Mono',monospace;
@@ -509,12 +549,16 @@
   <h1>THE DSA PATTERN MAP</h1>
   <p>Every classic interview problem reduces to one of ~35 techniques across 10 families. Learn the map, not the problems — and you can route any new question to a technique within seconds.</p>
   <div class="stamp">10 lines · 35 stations · 7 interchanges</div>
+  <div class="progress-wrap">
+    <span id="progressText">0 / 120 practice problems solved</span>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
 </div>
 
 <div class="callout">
-  <div class="ctitle">Read this before you trust the map</div>
-  <p>This sheet gets you to <b>which technique to use</b> in seconds. It does not write the code for you. Pattern recognition is maybe 40% of solving a problem — the other 60% is having actually written that pattern's code enough times that your hands know it under pressure.</p>
-  <p>So the real workflow is: <b>drill the Signal Decoder until recognition is instant → use the Flashcard section below until you stop missing → then go solve 3–5 real problems per pattern on LeetCode</b>. Staring at this page will make you feel ready. Only solving problems makes you ready.</p>
+  <div class="ctitle">Read this before you trust the map — this is the actual plan</div>
+  <p>Every pattern card below now has a <b>"Practice (in order)" checklist</b> with real LeetCode links, ranked easy → hard. That checklist is the whole point of this page — everything else just gets you to the right checklist faster.</p>
+  <p>Daily loop: <b>1) Flashcard Drill for 5 min</b> (make recognition instant) → <b>2) pick one pattern card, solve its checklist top to bottom</b> → <b>3) check the box only after you solved it without looking at the solution</b>. Do this for ~35 patterns and you've directly covered the questions interviewers pull from most. Checkboxes track your progress live in the bar above — note they reset if you close the tab, so this is a "today's session" tracker, not permanent storage.</p>
 </div>
 
 <div class="howto">
@@ -882,32 +926,32 @@ for i in range(1, m+1):
       <div class="pcard"><div class="topbar" style="background:var(--c-array)"></div>
         <h3>Two Pointers</h3><span class="complexity-badge">O(n)</span>
         <p class="label">Use when</p><p>Array is sorted, or you need pairs/triplets summing to a target, or in-place dedup.</p>
-        <p class="label">Examples</p><p class="examples">Two Sum II · 3Sum · Container With Most Water · Remove Duplicates</p>
+        <p class="label">Examples</p><p class="examples">Two Sum II · 3Sum · Container With Most Water · Remove Duplicates</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc1" onchange="updateProgress()"><a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/" target="_blank" rel="noopener">Two Sum II - Input Array Is Sorted</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc2" onchange="updateProgress()"><a href="https://leetcode.com/problems/3sum/" target="_blank" rel="noopener">3Sum</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc3" onchange="updateProgress()"><a href="https://leetcode.com/problems/container-with-most-water/" target="_blank" rel="noopener">Container With Most Water</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-array)"></div>
         <h3>Sliding Window (Fixed)</h3><span class="complexity-badge">O(n)</span>
         <p class="label">Use when</p><p>Subarray of exactly size K — compute once, then slide by subtracting/adding one element.</p>
-        <p class="label">Examples</p><p class="examples">Max Sum Subarray of Size K · Average of Subarrays</p>
+        <p class="label">Examples</p><p class="examples">Max Sum Subarray of Size K · Average of Subarrays</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc4" onchange="updateProgress()"><a href="https://leetcode.com/problems/maximum-average-subarray-i/" target="_blank" rel="noopener">Maximum Average Subarray I</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc5" onchange="updateProgress()"><a href="https://leetcode.com/problems/max-consecutive-ones-iii/" target="_blank" rel="noopener">Max Consecutive Ones III</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc6" onchange="updateProgress()"><a href="https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/" target="_blank" rel="noopener">Maximum Number of Vowels in a Substring of Given Length</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-array)"></div>
         <h3>Sliding Window (Variable)</h3><span class="complexity-badge">O(n)</span>
         <p class="label">Use when</p><p>Find smallest/longest window meeting a condition; works cleanly when all values are positive.</p>
-        <p class="label">Examples</p><p class="examples">Longest Substring Without Repeats · Min Window Substring · Longest Subarray Sum ≤ K (positives)</p>
+        <p class="label">Examples</p><p class="examples">Longest Substring Without Repeats · Min Window Substring · Longest Subarray Sum ≤ K (positives)</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc7" onchange="updateProgress()"><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" target="_blank" rel="noopener">Longest Substring Without Repeating Characters</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc8" onchange="updateProgress()"><a href="https://leetcode.com/problems/minimum-window-substring/" target="_blank" rel="noopener">Minimum Window Substring</a><span class="diff diff-h">Hard</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc9" onchange="updateProgress()"><a href="https://leetcode.com/problems/longest-repeating-character-replacement/" target="_blank" rel="noopener">Longest Repeating Character Replacement</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-array)"></div>
         <h3>Prefix Sum + HashMap</h3><span class="complexity-badge">O(n)</span>
         <p class="label">Use when</p><p>Need count or existence of a subarray summing to K — works with negative numbers, unlike windows.</p>
-        <p class="label">Examples</p><p class="examples">Subarray Sum Equals K · Continuous Subarray Sum · Longest Subarray with Sum K (general)</p>
+        <p class="label">Examples</p><p class="examples">Subarray Sum Equals K · Continuous Subarray Sum · Longest Subarray with Sum K (general)</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc10" onchange="updateProgress()"><a href="https://leetcode.com/problems/subarray-sum-equals-k/" target="_blank" rel="noopener">Subarray Sum Equals K</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc11" onchange="updateProgress()"><a href="https://leetcode.com/problems/continuous-subarray-sum/" target="_blank" rel="noopener">Continuous Subarray Sum</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc12" onchange="updateProgress()"><a href="https://leetcode.com/problems/contiguous-array/" target="_blank" rel="noopener">Contiguous Array</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-array)"></div>
         <h3>Kadane's Algorithm</h3><span class="complexity-badge">O(n)</span>
         <p class="label">Use when</p><p>Maximum (or minimum) sum contiguous subarray — keep a running sum, drop it once it turns negative.</p>
-        <p class="label">Examples</p><p class="examples">Maximum Subarray · Maximum Product Subarray · Max Circular Subarray Sum</p>
+        <p class="label">Examples</p><p class="examples">Maximum Subarray · Maximum Product Subarray · Max Circular Subarray Sum</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc13" onchange="updateProgress()"><a href="https://leetcode.com/problems/maximum-subarray/" target="_blank" rel="noopener">Maximum Subarray</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc14" onchange="updateProgress()"><a href="https://leetcode.com/problems/maximum-product-subarray/" target="_blank" rel="noopener">Maximum Product Subarray</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc15" onchange="updateProgress()"><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock/" target="_blank" rel="noopener">Best Time to Buy and Sell Stock</a><span class="diff diff-e">Easy</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-array)"></div>
         <h3>Cyclic Sort</h3><span class="complexity-badge">O(n)</span>
         <p class="label">Use when</p><p>Array holds values in range 1..n (or 0..n-1) — place each value at its index in one pass.</p>
-        <p class="label">Examples</p><p class="examples">Find Missing Number · Find All Duplicates · First Missing Positive</p>
+        <p class="label">Examples</p><p class="examples">Find Missing Number · Find All Duplicates · First Missing Positive</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc16" onchange="updateProgress()"><a href="https://leetcode.com/problems/missing-number/" target="_blank" rel="noopener">Missing Number</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc17" onchange="updateProgress()"><a href="https://leetcode.com/problems/find-all-duplicates-in-an-array/" target="_blank" rel="noopener">Find All Duplicates in an Array</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc18" onchange="updateProgress()"><a href="https://leetcode.com/problems/first-missing-positive/" target="_blank" rel="noopener">First Missing Positive</a><span class="diff diff-h">Hard</span></label></li></ul>
       </div>
     </div>
   </div>
@@ -918,27 +962,27 @@ for i in range(1, m+1):
       <div class="pcard"><div class="topbar" style="background:var(--c-search)"></div>
         <h3>HashMap Frequency</h3><span class="complexity-badge">O(n)</span>
         <p class="label">Use when</p><p>Counting occurrences, grouping anagrams, or checking duplicates fast.</p>
-        <p class="label">Examples</p><p class="examples">Group Anagrams · Top K Frequent Elements · Valid Anagram</p>
+        <p class="label">Examples</p><p class="examples">Group Anagrams · Top K Frequent Elements · Valid Anagram</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc19" onchange="updateProgress()"><a href="https://leetcode.com/problems/valid-anagram/" target="_blank" rel="noopener">Valid Anagram</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc20" onchange="updateProgress()"><a href="https://leetcode.com/problems/group-anagrams/" target="_blank" rel="noopener">Group Anagrams</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc21" onchange="updateProgress()"><a href="https://leetcode.com/problems/top-k-frequent-elements/" target="_blank" rel="noopener">Top K Frequent Elements</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-search)"></div>
         <h3>Two Sum Pattern</h3><span class="complexity-badge">O(n) / O(n log n)</span>
         <p class="label">Use when</p><p>Unsorted array → HashMap (store complements). Sorted array → Two Pointers from both ends.</p>
-        <p class="label">Examples</p><p class="examples">Two Sum · Two Sum II (sorted) · Pair with Given Difference</p>
+        <p class="label">Examples</p><p class="examples">Two Sum · Two Sum II (sorted) · Pair with Given Difference</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc22" onchange="updateProgress()"><a href="https://leetcode.com/problems/two-sum/" target="_blank" rel="noopener">Two Sum</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc23" onchange="updateProgress()"><a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/" target="_blank" rel="noopener">Two Sum II - Input Array Is Sorted</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc24" onchange="updateProgress()"><a href="https://leetcode.com/problems/4sum/" target="_blank" rel="noopener">4Sum</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-search)"></div>
         <h3>Binary Search (Classic)</h3><span class="complexity-badge">O(log n)</span>
         <p class="label">Use when</p><p>Searching a sorted, monotonic space for an exact value or insertion point.</p>
-        <p class="label">Examples</p><p class="examples">Search Insert Position · First/Last Position of Element</p>
+        <p class="label">Examples</p><p class="examples">Search Insert Position · First/Last Position of Element</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc25" onchange="updateProgress()"><a href="https://leetcode.com/problems/binary-search/" target="_blank" rel="noopener">Binary Search</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc26" onchange="updateProgress()"><a href="https://leetcode.com/problems/search-insert-position/" target="_blank" rel="noopener">Search Insert Position</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc27" onchange="updateProgress()"><a href="https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/" target="_blank" rel="noopener">Find First and Last Position of Element in Sorted Array</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-search)"></div>
         <h3>Binary Search on Answer</h3><span class="complexity-badge">O(n log(range))</span>
         <p class="label">Use when</p><p>You're asked to "minimize the maximum" or "maximize the minimum" and feasibility is monotonic in the answer.</p>
-        <p class="label">Examples</p><p class="examples">Koko Eating Bananas · Capacity to Ship Packages · Split Array Largest Sum</p>
+        <p class="label">Examples</p><p class="examples">Koko Eating Bananas · Capacity to Ship Packages · Split Array Largest Sum</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc28" onchange="updateProgress()"><a href="https://leetcode.com/problems/koko-eating-bananas/" target="_blank" rel="noopener">Koko Eating Bananas</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc29" onchange="updateProgress()"><a href="https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/" target="_blank" rel="noopener">Capacity To Ship Packages Within D Days</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc30" onchange="updateProgress()"><a href="https://leetcode.com/problems/split-array-largest-sum/" target="_blank" rel="noopener">Split Array Largest Sum</a><span class="diff diff-h">Hard</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-search)"></div>
         <h3>Modified Binary Search</h3><span class="complexity-badge">O(log n)</span>
         <p class="label">Use when</p><p>Sorted array is rotated, has duplicates, or you're searching a 2D sorted matrix / finding a peak.</p>
-        <p class="label">Examples</p><p class="examples">Search in Rotated Sorted Array · Find Peak Element · Search a 2D Matrix</p>
+        <p class="label">Examples</p><p class="examples">Search in Rotated Sorted Array · Find Peak Element · Search a 2D Matrix</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc31" onchange="updateProgress()"><a href="https://leetcode.com/problems/search-in-rotated-sorted-array/" target="_blank" rel="noopener">Search in Rotated Sorted Array</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc32" onchange="updateProgress()"><a href="https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/" target="_blank" rel="noopener">Find Minimum in Rotated Sorted Array</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc33" onchange="updateProgress()"><a href="https://leetcode.com/problems/find-peak-element/" target="_blank" rel="noopener">Find Peak Element</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
     </div>
   </div>
@@ -949,22 +993,22 @@ for i in range(1, m+1):
       <div class="pcard"><div class="topbar" style="background:var(--c-stack)"></div>
         <h3>Monotonic Stack</h3><span class="complexity-badge">O(n)</span>
         <p class="label">Use when</p><p>Nearest greater/smaller element to the left or right of each index.</p>
-        <p class="label">Examples</p><p class="examples">Next Greater Element · Daily Temperatures · Largest Rectangle in Histogram</p>
+        <p class="label">Examples</p><p class="examples">Next Greater Element · Daily Temperatures · Largest Rectangle in Histogram</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc34" onchange="updateProgress()"><a href="https://leetcode.com/problems/next-greater-element-i/" target="_blank" rel="noopener">Next Greater Element I</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc35" onchange="updateProgress()"><a href="https://leetcode.com/problems/daily-temperatures/" target="_blank" rel="noopener">Daily Temperatures</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc36" onchange="updateProgress()"><a href="https://leetcode.com/problems/largest-rectangle-in-histogram/" target="_blank" rel="noopener">Largest Rectangle in Histogram</a><span class="diff diff-h">Hard</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-stack)"></div>
         <h3>Monotonic Deque</h3><span class="complexity-badge">O(n)</span>
         <p class="label">Use when</p><p>Need the max/min across every sliding window of size K.</p>
-        <p class="label">Examples</p><p class="examples">Sliding Window Maximum · Shortest Subarray with Sum at Least K</p>
+        <p class="label">Examples</p><p class="examples">Sliding Window Maximum · Shortest Subarray with Sum at Least K</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc37" onchange="updateProgress()"><a href="https://leetcode.com/problems/sliding-window-maximum/" target="_blank" rel="noopener">Sliding Window Maximum</a><span class="diff diff-h">Hard</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc38" onchange="updateProgress()"><a href="https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/" target="_blank" rel="noopener">Shortest Subarray with Sum at Least K</a><span class="diff diff-h">Hard</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-stack)"></div>
         <h3>Stack for Parsing</h3><span class="complexity-badge">O(n)</span>
         <p class="label">Use when</p><p>Nested structures — brackets, expressions, recursive string decoding.</p>
-        <p class="label">Examples</p><p class="examples">Valid Parentheses · Decode String · Basic Calculator</p>
+        <p class="label">Examples</p><p class="examples">Valid Parentheses · Decode String · Basic Calculator</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc39" onchange="updateProgress()"><a href="https://leetcode.com/problems/valid-parentheses/" target="_blank" rel="noopener">Valid Parentheses</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc40" onchange="updateProgress()"><a href="https://leetcode.com/problems/decode-string/" target="_blank" rel="noopener">Decode String</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc41" onchange="updateProgress()"><a href="https://leetcode.com/problems/basic-calculator-ii/" target="_blank" rel="noopener">Basic Calculator II</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-stack)"></div>
         <h3>Queue / BFS Level Order</h3><span class="complexity-badge">O(V+E)</span>
         <p class="label">Use when</p><p>Shortest path or distance in an unweighted graph/grid, or tree level-order processing.</p>
-        <p class="label">Examples</p><p class="examples">Binary Tree Level Order · Rotting Oranges · Word Ladder</p>
+        <p class="label">Examples</p><p class="examples">Binary Tree Level Order · Rotting Oranges · Word Ladder</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc42" onchange="updateProgress()"><a href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank" rel="noopener">Binary Tree Level Order Traversal</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc43" onchange="updateProgress()"><a href="https://leetcode.com/problems/rotting-oranges/" target="_blank" rel="noopener">Rotting Oranges</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc44" onchange="updateProgress()"><a href="https://leetcode.com/problems/word-ladder/" target="_blank" rel="noopener">Word Ladder</a><span class="diff diff-h">Hard</span></label></li></ul>
       </div>
     </div>
   </div>
@@ -975,17 +1019,17 @@ for i in range(1, m+1):
       <div class="pcard"><div class="topbar" style="background:var(--c-list)"></div>
         <h3>Fast &amp; Slow Pointers</h3><span class="complexity-badge">O(n)</span>
         <p class="label">Use when</p><p>Cycle detection, finding the middle node, or detecting a repeating sequence (Floyd's algorithm).</p>
-        <p class="label">Examples</p><p class="examples">Linked List Cycle · Middle of Linked List · Happy Number</p>
+        <p class="label">Examples</p><p class="examples">Linked List Cycle · Middle of Linked List · Happy Number</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc45" onchange="updateProgress()"><a href="https://leetcode.com/problems/linked-list-cycle/" target="_blank" rel="noopener">Linked List Cycle</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc46" onchange="updateProgress()"><a href="https://leetcode.com/problems/middle-of-the-linked-list/" target="_blank" rel="noopener">Middle of the Linked List</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc47" onchange="updateProgress()"><a href="https://leetcode.com/problems/happy-number/" target="_blank" rel="noopener">Happy Number</a><span class="diff diff-e">Easy</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-list)"></div>
         <h3>In-place Reversal</h3><span class="complexity-badge">O(n)</span>
         <p class="label">Use when</p><p>Reverse a list, a sublist, or every group of K nodes without extra space.</p>
-        <p class="label">Examples</p><p class="examples">Reverse Linked List · Reverse Nodes in K-Group</p>
+        <p class="label">Examples</p><p class="examples">Reverse Linked List · Reverse Nodes in K-Group</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc48" onchange="updateProgress()"><a href="https://leetcode.com/problems/reverse-linked-list/" target="_blank" rel="noopener">Reverse Linked List</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc49" onchange="updateProgress()"><a href="https://leetcode.com/problems/reverse-linked-list-ii/" target="_blank" rel="noopener">Reverse Linked List II</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc50" onchange="updateProgress()"><a href="https://leetcode.com/problems/reverse-nodes-in-k-group/" target="_blank" rel="noopener">Reverse Nodes in k-Group</a><span class="diff diff-h">Hard</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-list)"></div>
         <h3>Merge Technique</h3><span class="complexity-badge">O(n) / O(n log k)</span>
         <p class="label">Use when</p><p>Combining two sorted lists directly, or K lists via a heap (interchange with Heap line).</p>
-        <p class="label">Examples</p><p class="examples">Merge Two Sorted Lists · Merge K Sorted Lists</p>
+        <p class="label">Examples</p><p class="examples">Merge Two Sorted Lists · Merge K Sorted Lists</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc51" onchange="updateProgress()"><a href="https://leetcode.com/problems/merge-two-sorted-lists/" target="_blank" rel="noopener">Merge Two Sorted Lists</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc52" onchange="updateProgress()"><a href="https://leetcode.com/problems/merge-k-sorted-lists/" target="_blank" rel="noopener">Merge k Sorted Lists</a><span class="diff diff-h">Hard</span></label></li></ul>
       </div>
     </div>
   </div>
@@ -996,32 +1040,32 @@ for i in range(1, m+1):
       <div class="pcard"><div class="topbar" style="background:var(--c-tree)"></div>
         <h3>Tree DFS</h3><span class="complexity-badge">O(n)</span>
         <p class="label">Use when</p><p>Recursive path/structure problems — pre/in/post-order, root-to-leaf paths.</p>
-        <p class="label">Examples</p><p class="examples">Path Sum · Diameter of Binary Tree · Validate BST</p>
+        <p class="label">Examples</p><p class="examples">Path Sum · Diameter of Binary Tree · Validate BST</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc53" onchange="updateProgress()"><a href="https://leetcode.com/problems/path-sum/" target="_blank" rel="noopener">Path Sum</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc54" onchange="updateProgress()"><a href="https://leetcode.com/problems/diameter-of-binary-tree/" target="_blank" rel="noopener">Diameter of Binary Tree</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc55" onchange="updateProgress()"><a href="https://leetcode.com/problems/validate-binary-search-tree/" target="_blank" rel="noopener">Validate Binary Search Tree</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-tree)"></div>
         <h3>Tree BFS</h3><span class="complexity-badge">O(n)</span>
         <p class="label">Use when</p><p>Level-by-level processing — level order, min depth, right side view, zigzag traversal.</p>
-        <p class="label">Examples</p><p class="examples">Binary Tree Right Side View · Min Depth of Binary Tree</p>
+        <p class="label">Examples</p><p class="examples">Binary Tree Right Side View · Min Depth of Binary Tree</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc56" onchange="updateProgress()"><a href="https://leetcode.com/problems/binary-tree-right-side-view/" target="_blank" rel="noopener">Binary Tree Right Side View</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc57" onchange="updateProgress()"><a href="https://leetcode.com/problems/minimum-depth-of-binary-tree/" target="_blank" rel="noopener">Minimum Depth of Binary Tree</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc58" onchange="updateProgress()"><a href="https://leetcode.com/problems/average-of-levels-in-binary-tree/" target="_blank" rel="noopener">Average of Levels in Binary Tree</a><span class="diff diff-e">Easy</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-tree)"></div>
         <h3>Graph BFS / DFS</h3><span class="complexity-badge">O(V+E)</span>
         <p class="label">Use when</p><p>Connected components, flood fill, islands, or any reachability question.</p>
-        <p class="label">Examples</p><p class="examples">Number of Islands · Clone Graph · Pacific Atlantic Water Flow</p>
+        <p class="label">Examples</p><p class="examples">Number of Islands · Clone Graph · Pacific Atlantic Water Flow</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc59" onchange="updateProgress()"><a href="https://leetcode.com/problems/number-of-islands/" target="_blank" rel="noopener">Number of Islands</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc60" onchange="updateProgress()"><a href="https://leetcode.com/problems/clone-graph/" target="_blank" rel="noopener">Clone Graph</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc61" onchange="updateProgress()"><a href="https://leetcode.com/problems/pacific-atlantic-water-flow/" target="_blank" rel="noopener">Pacific Atlantic Water Flow</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-tree)"></div>
         <h3>Topological Sort</h3><span class="complexity-badge">O(V+E)</span>
         <p class="label">Use when</p><p>Ordering tasks with dependencies on a Directed Acyclic Graph (Kahn's algorithm or DFS post-order).</p>
-        <p class="label">Examples</p><p class="examples">Course Schedule I &amp; II · Alien Dictionary</p>
+        <p class="label">Examples</p><p class="examples">Course Schedule I &amp; II · Alien Dictionary</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pcCS1" onchange="updateProgress()"><a href="https://leetcode.com/problems/course-schedule/" target="_blank" rel="noopener">Course Schedule</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pcCS2" onchange="updateProgress()"><a href="https://leetcode.com/problems/course-schedule-ii/" target="_blank" rel="noopener">Course Schedule II</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-tree)"></div>
         <h3>Union Find (DSU)</h3><span class="complexity-badge">O(α(n)) per op</span>
         <p class="label">Use when</p><p>Dynamic connectivity queries, cycle detection in undirected graphs, or Kruskal's MST (interchange with Greedy).</p>
-        <p class="label">Examples</p><p class="examples">Number of Provinces · Redundant Connection · Accounts Merge</p>
+        <p class="label">Examples</p><p class="examples">Number of Provinces · Redundant Connection · Accounts Merge</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc62" onchange="updateProgress()"><a href="https://leetcode.com/problems/number-of-provinces/" target="_blank" rel="noopener">Number of Provinces</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc63" onchange="updateProgress()"><a href="https://leetcode.com/problems/redundant-connection/" target="_blank" rel="noopener">Redundant Connection</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc64" onchange="updateProgress()"><a href="https://leetcode.com/problems/accounts-merge/" target="_blank" rel="noopener">Accounts Merge</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-tree)"></div>
         <h3>Dijkstra / Shortest Path</h3><span class="complexity-badge">O(E log V)</span>
         <p class="label">Use when</p><p>Weighted graph, all non-negative edges, need shortest distance from a source.</p>
-        <p class="label">Examples</p><p class="examples">Network Delay Time · Cheapest Flights Within K Stops</p>
+        <p class="label">Examples</p><p class="examples">Network Delay Time · Cheapest Flights Within K Stops</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc65" onchange="updateProgress()"><a href="https://leetcode.com/problems/network-delay-time/" target="_blank" rel="noopener">Network Delay Time</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc66" onchange="updateProgress()"><a href="https://leetcode.com/problems/cheapest-flights-within-k-stops/" target="_blank" rel="noopener">Cheapest Flights Within K Stops</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
     </div>
   </div>
@@ -1032,17 +1076,17 @@ for i in range(1, m+1):
       <div class="pcard"><div class="topbar" style="background:var(--c-heap)"></div>
         <h3>Top K Elements</h3><span class="complexity-badge">O(n log k)</span>
         <p class="label">Use when</p><p>Need the K largest/smallest/closest items without fully sorting the data.</p>
-        <p class="label">Examples</p><p class="examples">Kth Largest Element · K Closest Points to Origin</p>
+        <p class="label">Examples</p><p class="examples">Kth Largest Element · K Closest Points to Origin</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc67" onchange="updateProgress()"><a href="https://leetcode.com/problems/kth-largest-element-in-an-array/" target="_blank" rel="noopener">Kth Largest Element in an Array</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc68" onchange="updateProgress()"><a href="https://leetcode.com/problems/k-closest-points-to-origin/" target="_blank" rel="noopener">K Closest Points to Origin</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc69" onchange="updateProgress()"><a href="https://leetcode.com/problems/task-scheduler/" target="_blank" rel="noopener">Task Scheduler</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-heap)"></div>
         <h3>Two Heaps</h3><span class="complexity-badge">O(log n) per op</span>
         <p class="label">Use when</p><p>Need a running median or to balance a stream into two halves.</p>
-        <p class="label">Examples</p><p class="examples">Find Median from Data Stream · Sliding Window Median</p>
+        <p class="label">Examples</p><p class="examples">Find Median from Data Stream · Sliding Window Median</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc70" onchange="updateProgress()"><a href="https://leetcode.com/problems/find-median-from-data-stream/" target="_blank" rel="noopener">Find Median from Data Stream</a><span class="diff diff-h">Hard</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc71" onchange="updateProgress()"><a href="https://leetcode.com/problems/sliding-window-median/" target="_blank" rel="noopener">Sliding Window Median</a><span class="diff diff-h">Hard</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-heap)"></div>
         <h3>K-way Merge</h3><span class="complexity-badge">O(n log k)</span>
         <p class="label">Use when</p><p>Merging K sorted lists/arrays — min-heap always yields the next smallest candidate.</p>
-        <p class="label">Examples</p><p class="examples">Merge K Sorted Lists · Smallest Range Covering K Lists</p>
+        <p class="label">Examples</p><p class="examples">Merge K Sorted Lists · Smallest Range Covering K Lists</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc72" onchange="updateProgress()"><a href="https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/" target="_blank" rel="noopener">Kth Smallest Element in a Sorted Matrix</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc73" onchange="updateProgress()"><a href="https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/" target="_blank" rel="noopener">Smallest Range Covering Elements from K Lists</a><span class="diff diff-h">Hard</span></label></li></ul>
       </div>
     </div>
   </div>
@@ -1053,17 +1097,17 @@ for i in range(1, m+1):
       <div class="pcard"><div class="topbar" style="background:var(--c-back)"></div>
         <h3>Subsets / Combinations</h3><span class="complexity-badge">O(2ⁿ)</span>
         <p class="label">Use when</p><p>Generate every subset or combination — include/exclude each element.</p>
-        <p class="label">Examples</p><p class="examples">Subsets · Combination Sum · Letter Combinations of Phone Number</p>
+        <p class="label">Examples</p><p class="examples">Subsets · Combination Sum · Letter Combinations of Phone Number</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc74" onchange="updateProgress()"><a href="https://leetcode.com/problems/subsets/" target="_blank" rel="noopener">Subsets</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc75" onchange="updateProgress()"><a href="https://leetcode.com/problems/combination-sum/" target="_blank" rel="noopener">Combination Sum</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc76" onchange="updateProgress()"><a href="https://leetcode.com/problems/letter-combinations-of-a-phone-number/" target="_blank" rel="noopener">Letter Combinations of a Phone Number</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-back)"></div>
         <h3>Permutations</h3><span class="complexity-badge">O(n!)</span>
         <p class="label">Use when</p><p>Every arrangement of elements matters — order changes the result.</p>
-        <p class="label">Examples</p><p class="examples">Permutations · N-Queens</p>
+        <p class="label">Examples</p><p class="examples">Permutations · N-Queens</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc77" onchange="updateProgress()"><a href="https://leetcode.com/problems/permutations/" target="_blank" rel="noopener">Permutations</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc78" onchange="updateProgress()"><a href="https://leetcode.com/problems/permutations-ii/" target="_blank" rel="noopener">Permutations II</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc79" onchange="updateProgress()"><a href="https://leetcode.com/problems/n-queens/" target="_blank" rel="noopener">N-Queens</a><span class="diff diff-h">Hard</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-back)"></div>
         <h3>Backtracking with Pruning</h3><span class="complexity-badge">Exponential, pruned</span>
         <p class="label">Use when</p><p>Constraint satisfaction — invalid partial states should be abandoned early to cut the search space.</p>
-        <p class="label">Examples</p><p class="examples">Sudoku Solver · Word Search · Palindrome Partitioning</p>
+        <p class="label">Examples</p><p class="examples">Sudoku Solver · Word Search · Palindrome Partitioning</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc80" onchange="updateProgress()"><a href="https://leetcode.com/problems/word-search/" target="_blank" rel="noopener">Word Search</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc81" onchange="updateProgress()"><a href="https://leetcode.com/problems/palindrome-partitioning/" target="_blank" rel="noopener">Palindrome Partitioning</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc82" onchange="updateProgress()"><a href="https://leetcode.com/problems/sudoku-solver/" target="_blank" rel="noopener">Sudoku Solver</a><span class="diff diff-h">Hard</span></label></li></ul>
       </div>
     </div>
   </div>
@@ -1074,37 +1118,37 @@ for i in range(1, m+1):
       <div class="pcard"><div class="topbar" style="background:var(--c-dp)"></div>
         <h3>0/1 Knapsack</h3><span class="complexity-badge">O(n·W)</span>
         <p class="label">Use when</p><p>Each item can be picked at most once — include it or skip it.</p>
-        <p class="label">Examples</p><p class="examples">Partition Equal Subset Sum · Target Sum · 0/1 Knapsack</p>
+        <p class="label">Examples</p><p class="examples">Partition Equal Subset Sum · Target Sum · 0/1 Knapsack</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc83" onchange="updateProgress()"><a href="https://leetcode.com/problems/partition-equal-subset-sum/" target="_blank" rel="noopener">Partition Equal Subset Sum</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc84" onchange="updateProgress()"><a href="https://leetcode.com/problems/target-sum/" target="_blank" rel="noopener">Target Sum</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc85" onchange="updateProgress()"><a href="https://leetcode.com/problems/last-stone-weight-ii/" target="_blank" rel="noopener">Last Stone Weight II</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-dp)"></div>
         <h3>Unbounded Knapsack</h3><span class="complexity-badge">O(n·W)</span>
         <p class="label">Use when</p><p>Items can be reused unlimited times — coin change, rod cutting.</p>
-        <p class="label">Examples</p><p class="examples">Coin Change · Coin Change II · Rod Cutting</p>
+        <p class="label">Examples</p><p class="examples">Coin Change · Coin Change II · Rod Cutting</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc86" onchange="updateProgress()"><a href="https://leetcode.com/problems/coin-change/" target="_blank" rel="noopener">Coin Change</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc87" onchange="updateProgress()"><a href="https://leetcode.com/problems/coin-change-ii/" target="_blank" rel="noopener">Coin Change II</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc88" onchange="updateProgress()"><a href="https://leetcode.com/problems/perfect-squares/" target="_blank" rel="noopener">Perfect Squares</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-dp)"></div>
         <h3>LCS Family</h3><span class="complexity-badge">O(m·n)</span>
         <p class="label">Use when</p><p>Comparing two sequences — common subsequence, edit distance, string interleaving.</p>
-        <p class="label">Examples</p><p class="examples">Longest Common Subsequence · Edit Distance · Distinct Subsequences</p>
+        <p class="label">Examples</p><p class="examples">Longest Common Subsequence · Edit Distance · Distinct Subsequences</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc89" onchange="updateProgress()"><a href="https://leetcode.com/problems/longest-common-subsequence/" target="_blank" rel="noopener">Longest Common Subsequence</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc90" onchange="updateProgress()"><a href="https://leetcode.com/problems/edit-distance/" target="_blank" rel="noopener">Edit Distance</a><span class="diff diff-h">Hard</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc91" onchange="updateProgress()"><a href="https://leetcode.com/problems/distinct-subsequences/" target="_blank" rel="noopener">Distinct Subsequences</a><span class="diff diff-h">Hard</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-dp)"></div>
         <h3>Longest Increasing Subsequence</h3><span class="complexity-badge">O(n²) or O(n log n)</span>
         <p class="label">Use when</p><p>Need the longest strictly increasing run — optimize with binary search over a "tails" array (interchange with Binary Search).</p>
-        <p class="label">Examples</p><p class="examples">Longest Increasing Subsequence · Russian Doll Envelopes</p>
+        <p class="label">Examples</p><p class="examples">Longest Increasing Subsequence · Russian Doll Envelopes</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc92" onchange="updateProgress()"><a href="https://leetcode.com/problems/longest-increasing-subsequence/" target="_blank" rel="noopener">Longest Increasing Subsequence</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc93" onchange="updateProgress()"><a href="https://leetcode.com/problems/russian-doll-envelopes/" target="_blank" rel="noopener">Russian Doll Envelopes</a><span class="diff diff-h">Hard</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc94" onchange="updateProgress()"><a href="https://leetcode.com/problems/number-of-longest-increasing-subsequence/" target="_blank" rel="noopener">Number of Longest Increasing Subsequence</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-dp)"></div>
         <h3>Matrix / Grid DP</h3><span class="complexity-badge">O(m·n)</span>
         <p class="label">Use when</p><p>Each cell's answer depends on neighboring cells (usually top and left).</p>
-        <p class="label">Examples</p><p class="examples">Unique Paths · Minimum Path Sum · Dungeon Game</p>
+        <p class="label">Examples</p><p class="examples">Unique Paths · Minimum Path Sum · Dungeon Game</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc95" onchange="updateProgress()"><a href="https://leetcode.com/problems/unique-paths/" target="_blank" rel="noopener">Unique Paths</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc96" onchange="updateProgress()"><a href="https://leetcode.com/problems/minimum-path-sum/" target="_blank" rel="noopener">Minimum Path Sum</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc97" onchange="updateProgress()"><a href="https://leetcode.com/problems/dungeon-game/" target="_blank" rel="noopener">Dungeon Game</a><span class="diff diff-h">Hard</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-dp)"></div>
         <h3>Palindromic DP</h3><span class="complexity-badge">O(n²)</span>
         <p class="label">Use when</p><p>Substring/subsequence palindrome questions — dp[i][j] depends on dp[i+1][j-1].</p>
-        <p class="label">Examples</p><p class="examples">Longest Palindromic Substring · Palindromic Substrings Count</p>
+        <p class="label">Examples</p><p class="examples">Longest Palindromic Substring · Palindromic Substrings Count</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc98" onchange="updateProgress()"><a href="https://leetcode.com/problems/longest-palindromic-substring/" target="_blank" rel="noopener">Longest Palindromic Substring</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc99" onchange="updateProgress()"><a href="https://leetcode.com/problems/palindromic-substrings/" target="_blank" rel="noopener">Palindromic Substrings</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc100" onchange="updateProgress()"><a href="https://leetcode.com/problems/longest-palindromic-subsequence/" target="_blank" rel="noopener">Longest Palindromic Subsequence</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-dp)"></div>
         <h3>DP on Trees / Bitmask DP</h3><span class="complexity-badge">O(n) / O(2ⁿ·n)</span>
         <p class="label">Use when</p><p>State naturally compresses into a tree node or a small subset (state ≤ ~20 elements).</p>
-        <p class="label">Examples</p><p class="examples">House Robber III · Traveling Salesman Problem</p>
+        <p class="label">Examples</p><p class="examples">House Robber III · Traveling Salesman Problem</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc101" onchange="updateProgress()"><a href="https://leetcode.com/problems/house-robber-iii/" target="_blank" rel="noopener">House Robber III</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc102" onchange="updateProgress()"><a href="https://leetcode.com/problems/partition-to-k-equal-sum-subsets/" target="_blank" rel="noopener">Partition to K Equal Sum Subsets</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
     </div>
   </div>
@@ -1115,17 +1159,17 @@ for i in range(1, m+1):
       <div class="pcard"><div class="topbar" style="background:var(--c-adv)"></div>
         <h3>Trie</h3><span class="complexity-badge">O(L) per word</span>
         <p class="label">Use when</p><p>Prefix-based lookups — autocomplete, dictionary search, longest common prefix.</p>
-        <p class="label">Examples</p><p class="examples">Implement Trie · Word Search II · Longest Word in Dictionary</p>
+        <p class="label">Examples</p><p class="examples">Implement Trie · Word Search II · Longest Word in Dictionary</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc103" onchange="updateProgress()"><a href="https://leetcode.com/problems/implement-trie-prefix-tree/" target="_blank" rel="noopener">Implement Trie (Prefix Tree)</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc104" onchange="updateProgress()"><a href="https://leetcode.com/problems/word-search-ii/" target="_blank" rel="noopener">Word Search II</a><span class="diff diff-h">Hard</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc105" onchange="updateProgress()"><a href="https://leetcode.com/problems/longest-word-in-dictionary/" target="_blank" rel="noopener">Longest Word in Dictionary</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-adv)"></div>
         <h3>Segment Tree / Fenwick Tree</h3><span class="complexity-badge">O(log n) per op</span>
         <p class="label">Use when</p><p>Range sum/min/max queries combined with point or range updates.</p>
-        <p class="label">Examples</p><p class="examples">Range Sum Query — Mutable · Count of Smaller Numbers After Self</p>
+        <p class="label">Examples</p><p class="examples">Range Sum Query — Mutable · Count of Smaller Numbers After Self</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc106" onchange="updateProgress()"><a href="https://leetcode.com/problems/range-sum-query-mutable/" target="_blank" rel="noopener">Range Sum Query - Mutable</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc107" onchange="updateProgress()"><a href="https://leetcode.com/problems/count-of-smaller-numbers-after-self/" target="_blank" rel="noopener">Count of Smaller Numbers After Self</a><span class="diff diff-h">Hard</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-adv)"></div>
         <h3>Sparse Table</h3><span class="complexity-badge">O(1) query, O(n log n) build</span>
         <p class="label">Use when</p><p>Range min/max queries on a static (non-changing) array — no updates needed.</p>
-        <p class="label">Examples</p><p class="examples">Range Minimum Query (static)</p>
+        <p class="label">Examples</p><p class="examples">Range Minimum Query (static)</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc108" onchange="updateProgress()"><a href="https://leetcode.com/problems/range-sum-query-immutable/" target="_blank" rel="noopener">Range Sum Query - Immutable</a><span class="diff diff-e">Easy</span></label></li></ul>
       </div>
     </div>
   </div>
@@ -1136,17 +1180,17 @@ for i in range(1, m+1):
       <div class="pcard"><div class="topbar" style="background:var(--c-bit)"></div>
         <h3>XOR Tricks</h3><span class="complexity-badge">O(n)</span>
         <p class="label">Use when</p><p>Find the single non-duplicated number, or missing number — pairs cancel via XOR.</p>
-        <p class="label">Examples</p><p class="examples">Single Number · Missing Number</p>
+        <p class="label">Examples</p><p class="examples">Single Number · Missing Number</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc109" onchange="updateProgress()"><a href="https://leetcode.com/problems/single-number/" target="_blank" rel="noopener">Single Number</a><span class="diff diff-e">Easy</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc110" onchange="updateProgress()"><a href="https://leetcode.com/problems/single-number-iii/" target="_blank" rel="noopener">Single Number III</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc111" onchange="updateProgress()"><a href="https://leetcode.com/problems/missing-number/" target="_blank" rel="noopener">Missing Number</a><span class="diff diff-e">Easy</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-bit)"></div>
         <h3>Bit Masking / State Compression</h3><span class="complexity-badge">O(2ⁿ)</span>
         <p class="label">Use when</p><p>Small N (≤ ~20) where each bit represents whether an element is "used" in the current state.</p>
-        <p class="label">Examples</p><p class="examples">Partition to K Equal Sum Subsets · Shortest Path Visiting All Nodes</p>
+        <p class="label">Examples</p><p class="examples">Partition to K Equal Sum Subsets · Shortest Path Visiting All Nodes</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc112" onchange="updateProgress()"><a href="https://leetcode.com/problems/partition-to-k-equal-sum-subsets/" target="_blank" rel="noopener">Partition to K Equal Sum Subsets</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc113" onchange="updateProgress()"><a href="https://leetcode.com/problems/shortest-path-visiting-all-nodes/" target="_blank" rel="noopener">Shortest Path Visiting All Nodes</a><span class="diff diff-h">Hard</span></label></li></ul>
       </div>
       <div class="pcard"><div class="topbar" style="background:var(--c-bit)"></div>
         <h3>Number Theory</h3><span class="complexity-badge">varies</span>
         <p class="label">Use when</p><p>GCD/LCM, prime sieves, or modular exponentiation come up directly.</p>
-        <p class="label">Examples</p><p class="examples">Sieve of Eratosthenes · Greatest Common Divisor of Strings</p>
+        <p class="label">Examples</p><p class="examples">Sieve of Eratosthenes · Greatest Common Divisor of Strings</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc114" onchange="updateProgress()"><a href="https://leetcode.com/problems/count-primes/" target="_blank" rel="noopener">Count Primes</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc115" onchange="updateProgress()"><a href="https://leetcode.com/problems/greatest-common-divisor-of-strings/" target="_blank" rel="noopener">Greatest Common Divisor of Strings</a><span class="diff diff-e">Easy</span></label></li></ul>
       </div>
     </div>
   </div>
@@ -1157,7 +1201,7 @@ for i in range(1, m+1):
       <div class="pcard"><div class="topbar" style="background:var(--c-greedy)"></div>
         <h3>Sorting + Greedy (Intervals)</h3><span class="complexity-badge">O(n log n)</span>
         <p class="label">Use when</p><p>Merging, scheduling, or selecting intervals — sort by start (or end) time first.</p>
-        <p class="label">Examples</p><p class="examples">Merge Intervals · Non-overlapping Intervals · Meeting Rooms II</p>
+        <p class="label">Examples</p><p class="examples">Merge Intervals · Non-overlapping Intervals · Meeting Rooms II</p><p class="label">Practice (in order)</p><ul class="practice-list"><li><label class="plink"><input type="checkbox" class="pchk" id="pc116" onchange="updateProgress()"><a href="https://leetcode.com/problems/merge-intervals/" target="_blank" rel="noopener">Merge Intervals</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc117" onchange="updateProgress()"><a href="https://leetcode.com/problems/non-overlapping-intervals/" target="_blank" rel="noopener">Non-overlapping Intervals</a><span class="diff diff-m">Medium</span></label></li><li><label class="plink"><input type="checkbox" class="pchk" id="pc118" onchange="updateProgress()"><a href="https://leetcode.com/problems/insert-interval/" target="_blank" rel="noopener">Insert Interval</a><span class="diff diff-m">Medium</span></label></li></ul>
       </div>
     </div>
   </div>
@@ -1247,6 +1291,15 @@ for i in range(1, m+1):
 
   shuffle(order);
   renderCard();
+
+  // ---- Practice checklist progress (in-memory for this session only) ----
+  function updateProgress(){
+    const boxes = document.querySelectorAll('.pchk');
+    const done = document.querySelectorAll('.pchk:checked').length;
+    document.getElementById('progressText').textContent = done + ' / ' + boxes.length + ' practice problems solved';
+    document.getElementById('progressFill').style.width = (boxes.length ? (done / boxes.length * 100) : 0) + '%';
+  }
+  updateProgress();
 </script>
 
 </body>
